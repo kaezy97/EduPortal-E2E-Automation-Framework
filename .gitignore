@@ -1,0 +1,9 @@
+target/
+test-output/
+screenshots/
+logs/
+extent-reports/
+.classpath
+.project
+.settings/
+.idea/

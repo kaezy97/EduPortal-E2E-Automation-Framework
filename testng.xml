@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Suite"
+	   parallel="classes"
+	   thread-count="6">
+
+    <listeners>
+        <listener class-name="com.tka.listeners.TestListener"/>
+    </listeners>
+
+    <test name="Test">
+        <classes>
+            <class name="com.tka.testcases.LoginTest"/>
+            <class name="com.tka.testcases.DashboardTest"/>
+            <class name="com.tka.testcases.UsefulLinksTest"/>
+            <class name="com.tka.testcases.OperatorysTest"/>
+            <class name="com.tka.testcases.DownloadsTest"/>
+            <class name="com.tka.testcases.UsersTest"/>
+        </classes>
+    </test>
+
+</suite>
