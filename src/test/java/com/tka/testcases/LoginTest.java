@@ -1,15 +1,19 @@
 package com.tka.testcases;
 
+import java.time.Duration;
+
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
+
 import com.tka.base.TestBase;
 import com.tka.constants.LoginConstants;
 import com.tka.pages.DashboardPage;
 import com.tka.pages.LoginPage;
 import com.tka.utility.ConfigReader;
-import com.tka.utility.ScreenshotUtility;
 
 public class LoginTest extends TestBase {
 
@@ -36,6 +40,8 @@ public class LoginTest extends TestBase {
 	public void verifyLogin() {
 		DashboardPage dashboard = loginPage.login(ConfigReader.getProperty("email"),
 				ConfigReader.getProperty("password"));
+		WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+		wait.until(ExpectedConditions.urlContains("dashboard"));
 		Assert.assertEquals(dashboard.getCurrentUrl(), LoginConstants.DASHBOARD_URL);
 	}
 
@@ -66,8 +72,6 @@ public class LoginTest extends TestBase {
 
 		Assert.assertEquals(loginPage.getPasswordErrorMessage(), LoginConstants.EMPTY_PASSWORD);
 	}
-	
-	
 
 	@AfterClass
 	public void closeBrowser() {
