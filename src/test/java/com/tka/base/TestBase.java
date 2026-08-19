@@ -10,6 +10,8 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 
 import com.tka.utility.ConfigReader;
 
+import io.github.bonigarcia.wdm.WebDriverManager;
+
 public class TestBase {
 
 //	public static WebDriver driver;
@@ -38,23 +40,27 @@ public class TestBase {
 
 		case "chrome":
 //			driver = new ChromeDriver();
+			WebDriverManager.chromedriver().setup();
 			driver.set(new ChromeDriver());
-			break;
 
 		case "chrome-headless":
 			ChromeOptions options = new ChromeOptions();
-			options.addArguments("--headless=new");
+		    options.addArguments("--headless=new");
+		    WebDriverManager.chromedriver().setup();
+		    driver.set(new ChromeDriver(options));
 //			driver = new ChromeDriver(options);
 			
 			break;
 
 		case "firefox":
 //			driver = new FirefoxDriver();
+			WebDriverManager.firefoxdriver().setup();
 			driver.set(new FirefoxDriver());
 			break;
 
 		case "edge":
 //			driver = new EdgeDriver();
+			WebDriverManager.edgedriver().setup();
 			driver.set(new EdgeDriver());
 			break;
 
