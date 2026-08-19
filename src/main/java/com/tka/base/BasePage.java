@@ -4,6 +4,9 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -53,6 +56,10 @@ public class BasePage {
 
 	public WebElement waitForVisibility(WebElement element) {
 		return wait.until(ExpectedConditions.visibilityOf(element));
+	}
+	
+	public Alert waitForAlertIsPresent() {
+		return wait.until(ExpectedConditions.alertIsPresent());
 	}
 
 	public List<WebElement> waitForVisibilityOfElements(List<WebElement> element) {

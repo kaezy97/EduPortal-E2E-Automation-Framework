@@ -11,14 +11,13 @@ public class LoginPage extends LoginRepository {
 
 	private final WebDriver driver;
 	private final BasePage basepage;
-	private static final Logger log =
-	        LogManager.getLogger(LoginPage.class);
+	private static final Logger log = LogManager.getLogger(LoginPage.class);
 
 	public LoginPage(WebDriver driver) {
 		this.driver = driver;
-		log.info("Initializing Login Page");
 		basepage = new BasePage(driver);
 		PageFactory.initElements(driver, this);
+		log.info("Initialized Login Page");
 	}
 
 	public String getCompanyName() {
@@ -32,7 +31,7 @@ public class LoginPage extends LoginRepository {
 	}
 
 	public DashboardPage login(String email, String password) {
-		 log.info("Entering email");
+		log.info("Entering email");
 		basepage.type(emailField, email);
 		log.info("Entering password");
 		basepage.type(passwordField, password);
@@ -49,8 +48,8 @@ public class LoginPage extends LoginRepository {
 
 	public String getPasswordErrorMessage() {
 		log.info("Fetching password error message");
-        return basepage.getText(passwordErrorMesg);
-    }
+		return basepage.getText(passwordErrorMesg);
+	}
 
 	public RegisterPage clickOnRegisterLink() {
 		log.info("Clicking Register Link");

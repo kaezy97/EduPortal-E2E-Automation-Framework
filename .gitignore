@@ -1,10 +1,28 @@
+# Maven
 target/
-chromedriver.exe
+
+# TestNG
 test-output/
-screenshots/
-logs/
+
+# Reports
 reports/
-.classpath
+extent-reports/
+
+# Screenshots
+screenshots/
+
+# Logs
+logs/
+*.log
+
+# Drivers
+chromedriver.exe
+
+# Eclipse
 .project
+.classpath
 .settings/
+
+# IntelliJ
 .idea/
+*.iml

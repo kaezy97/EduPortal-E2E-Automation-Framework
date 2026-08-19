@@ -66,6 +66,8 @@ public class LoginTest extends TestBase {
 
 		Assert.assertEquals(loginPage.getPasswordErrorMessage(), LoginConstants.EMPTY_PASSWORD);
 	}
+	
+	
 
 	@AfterClass
 	public void closeBrowser() {

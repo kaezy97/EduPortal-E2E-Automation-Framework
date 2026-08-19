@@ -3,7 +3,7 @@
 
 <suite name="Suite"
 	   parallel="classes"
-	   thread-count="6">
+	   thread-count="4">
 
     <listeners>
         <listener class-name="com.tka.listeners.TestListener"/>
@@ -12,6 +12,7 @@
     <test name="Test">
         <classes>
             <class name="com.tka.testcases.LoginTest"/>
+            <class name="com.tka.testcases.RegisterTest"/>
             <class name="com.tka.testcases.DashboardTest"/>
             <class name="com.tka.testcases.UsefulLinksTest"/>
             <class name="com.tka.testcases.OperatorysTest"/>
