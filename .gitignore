@@ -1,8 +1,9 @@
 target/
+chromedriver.exe
 test-output/
 screenshots/
 logs/
-extent-reports/
+reports/
 .classpath
 .project
 .settings/
